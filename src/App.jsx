@@ -1,25 +1,34 @@
-import './App.css'
-//import LoaderHome from './components/LoaderHome'
-import DetailPortFolio from './pages/DetailPortFolio'
-import Home from './pages/Home'
-import PageNotFound from './pages/PageNotFound'
-import Experience from './pages/Experience'
-import {BrowserRouter, Routes, Route} from 'react-router-dom' 
+import './App.css';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
+import DetailPortFolio from './pages/DetailPortFolio';
+import Home from './pages/Home';
+import PageNotFound from './pages/PageNotFound';
+import Experience from './pages/Experience';
+import ScrollToTop from './components/ScrollToTop';
+
+function AnimatedRoutes() {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<Home />} />
+        <Route path="/portfolio/:id" element={<DetailPortFolio />} />
+        <Route path="/experience" element={<Experience />} />
+        <Route path="/PageNotFound" element={<PageNotFound />} />
+        <Route path="*" element={<PageNotFound />} />
+      </Routes>
+    </AnimatePresence>
+  );
+}
 
 function App() {
   return (
-   
     <BrowserRouter>
-      <Routes>
-        <Route path='/' element={<Home />}/>
-        <Route path='/portfolio/:id' element={<DetailPortFolio />}/>
-        <Route path='/PageNotFound' element={<PageNotFound />} />
-        <Route path='/experience' element={<Experience />} />
-        <Route path='/*' element={<PageNotFound />} />
-      </Routes>
+      <ScrollToTop />
+      <AnimatedRoutes />
     </BrowserRouter>
-  
-  )
+  );
 }
 
-export default App
+export default App;

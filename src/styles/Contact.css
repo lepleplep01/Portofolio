@@ -1,0 +1,212 @@
+.contact-banner {
+  background-color: var(--bg-inverse);
+  color: var(--text-inverse);
+  border-radius: var(--radius-md);
+  padding: clamp(2.25rem, 5.5vw, 4.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .contact-banner {
+  background-color: #1a1a18;
+  color: #f8f8f6;
+  border: 1px solid var(--border-strong);
+}
+
+.contact-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.contact-banner .section-index {
+  color: rgba(248, 248, 246, 0.72);
+  padding-top: 0;
+}
+
+.contact-banner .availability-pill {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f8f8f6;
+}
+
+.contact-headline {
+  color: #f8f8f6;
+  font-size: clamp(2.15rem, 4.8vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  max-width: 18ch;
+}
+
+.contact-headline-accent {
+  color: var(--accent);
+}
+
+.contact-lead {
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+  color: rgba(248, 248, 246, 0.72);
+  max-width: 58ch;
+  line-height: 1.7;
+}
+
+/* CTA & Copy Email */
+.contact-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  padding-top: 0.25rem;
+}
+
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.72rem 0.85rem 0.72rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #f8f8f6;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  max-width: 100%;
+}
+
+.copy-email-btn:hover {
+  border-color: var(--accent);
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+.copy-email-address {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.copy-email-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.12);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.copy-email-btn.is-copied .copy-email-status {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Channels Grid */
+.contact-channels-grid {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.85rem;
+}
+
+.channel-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+  padding: 1.15rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.04);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.channel-card:hover {
+  border-color: var(--accent);
+  background-color: rgba(255, 255, 255, 0.08);
+  transform: translateY(-3px);
+}
+
+.channel-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(248, 248, 246, 0.85);
+}
+
+.channel-card:hover .channel-arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.channel-arrow {
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.channel-card-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.channel-label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #f8f8f6;
+}
+
+.channel-handle {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: rgba(248, 248, 246, 0.6);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contact-location-bar {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: rgba(248, 248, 246, 0.7);
+}
+
+.contact-location-bar .mono-label {
+  color: rgba(248, 248, 246, 0.5);
+}
+
+@media (max-width: 1024px) {
+  .contact-channels-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-channels-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .copy-email-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 440px) {
+  .contact-channels-grid {
+    grid-template-columns: 1fr;
+  }
+}

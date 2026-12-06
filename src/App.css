@@ -1,56 +1,27 @@
-/* Global */
-@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Kanit&display=swap");
-
-html,
-body {
-  margin: 0px;
-  padding: 0px;
-  font-size: 16px;
-  font-family: "Nunito Sans", sans-serif;
-  scroll-behavior: smooth;
-  background-color: #dedede;
-}
-.wrapper {
-  width: 1024px;
-  margin: auto;
-  padding: 20px 0px 20px 0px;
+/* Page-level utility styles */
+.not-found-page {
+  min-height: 68vh;
+  display: flex;
+  align-items: center;
+  padding-block: 5rem;
 }
 
-section {
-  padding: 50px 0px 50px 0px;
+.not-found-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  max-width: 560px;
 }
 
-.wrapper > h3,
-.wrapper > h1 {
-  text-align: center;
-  font-size: 2.8rem;
-  margin: 0px 0px 30px 0px;
-  padding: 0px;
-  font-family: "Kanit", sans-serif;
-  color: #222831;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  border-bottom: 5px solid #cccccc;
-}
-.wrapper > h3::after,
-.wrapper > h1::after {
-  content: "";
-  display: block;
-  border-bottom: 5px solid #aa392d;
-  width: 25%;
-  position: relative;
-  bottom: -5px; /* your padding + border-width */
-  margin: auto;
+.not-found-inner h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: -0.035em;
 }
 
-@media only screen and (max-width: 1000px) {
-  .wrapper {
-    width: 80%;
-  }
-}
-
-:root {
-  --primary-color: #fff;
-  --secondary-color: #dbdbdb;
+.not-found-inner p {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 0.5rem;
 }

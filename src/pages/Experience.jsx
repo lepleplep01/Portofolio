@@ -1,52 +1,33 @@
-import { VerticalTimeline, VerticalTimelineElement } from 'react-vertical-timeline-component';
-import 'react-vertical-timeline-component/style.min.css';
-
-import { FaLaravel } from "react-icons/fa";
-import { FaMoneyCheckAlt } from "react-icons/fa";
-
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
-import ScrollToTop from '../components/ScrollToTop'
-
-
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { HiArrowLeft } from 'react-icons/hi2';
+import Navbar from '../components/Navbar';
+import ExperienceSection from '../components/ExperienceSection';
+import Contact from '../components/Contact';
+import Footer from '../components/Footer';
 
 function Experience() {
-    return (
-        <>
-            <Navbar />
-            <div className="wrapper">
-                <h1>Experience</h1>
-                <VerticalTimeline>
-                    <VerticalTimelineElement
-                        className="vertical-timeline-element--work"
-                        date="2023 - 2024"
-                        iconStyle={{ background: '#222831', color: '#fff' }}
-                        icon={<FaMoneyCheckAlt />}
-                    >
-                        <h3 className="vertical-timeline-element-title"> Internship Staff Accounting</h3>
-                        <h4 className="vertical-timeline-element-subtitle">LLC Quadra Karya Santosa</h4>
-                        <p>
-                          Transaction Recording, Financial Reporting, Administration
-                        </p>
-                    </VerticalTimelineElement>
-                    <VerticalTimelineElement
-                        className="vertical-timeline-element--work"
-                        date="2023 - 2024"
-                        iconStyle={{ background: '#222831', color: '#fff' }}
-                        icon={<FaLaravel />}
-                    >
-                        <h3 className="vertical-timeline-element-title">Laravel Web Developer</h3>
-                        <h4 className="vertical-timeline-element-subtitle">Final course project</h4>
-                        <p>
-                           Create a website for monitoring battery system management
-                        </p>
-                    </VerticalTimelineElement>
-                </VerticalTimeline>
-            </div>
-            <Footer />
-            <ScrollToTop />
-        </>
-    )
+  return (
+    <>
+      <Navbar />
+      <motion.main
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <div className="container" style={{ paddingTop: '2rem' }}>
+          <Link to="/" className="back-link">
+            <HiArrowLeft size={16} />
+            <span>Back to Portfolio Overview</span>
+          </Link>
+        </div>
+        <ExperienceSection standalone />
+        <Contact />
+      </motion.main>
+      <Footer />
+    </>
+  );
 }
 
-export default Experience
+export default Experience;
